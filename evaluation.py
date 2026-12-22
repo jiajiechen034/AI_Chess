@@ -10,6 +10,10 @@ piece_values = {
 }
 
 def evaluate_board(board):
+    if board.is_checkmate():
+        return -10000
+    if board.is_game_over():
+        return 0
     score = 0
     for square in chess.SQUARES:
         piece = board.piece_at(square)

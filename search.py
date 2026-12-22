@@ -1,11 +1,7 @@
-import chess
-
 from evaluation import evaluate_board
 
 def negamax(board, depth):
     if depth == 0 or board.is_game_over():
-        if board.is_checkmate():
-            return -10000
         return evaluate_board(board)
     best_score = float('-inf')
     for move in board.legal_moves:
@@ -17,8 +13,6 @@ def negamax(board, depth):
 
 def negamax_alphabeta(board, depth, alpha, beta):
     if depth == 0 or board.is_game_over():
-        if board.is_checkmate():
-            return -10000
         return evaluate_board(board)
     max_value = float('-inf')
     for move in board.legal_moves:
