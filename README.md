@@ -5,8 +5,8 @@ A chess game where you play against computer opponents built with different AI t
 ## The AI opponents
 - Random: picks any legal move
 - Greedy: tries every move and picks the one that scores the most points
-- Minimax: looks a few moves ahead and assumes opponent plays their best move
-- Alpha-beta: gives the same answers as minimax, but skips branches using alpha-beta pruning
+- Negamax: looks a few moves ahead and assumes opponent plays their best move
+- Negamax with Alpha-beta: gives the same answers as minimax, but skips branches using alpha-beta pruning
 
 ## How to run it:
 You need Python 3
@@ -16,5 +16,5 @@ cd AI_Chess
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
-python game.py
+python main.py
 ```
