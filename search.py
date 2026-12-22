@@ -2,58 +2,31 @@ import chess
 
 from evaluation import evaluate_board
 
-def minimax(board, depth):
+def negamax(board, depth):
     if depth == 0 or board.is_game_over():
         if board.is_checkmate():
-            if board.turn == chess.WHITE:
-                return 10000
-            else:
-                return -10000
+            return -10000
         return evaluate_board(board)
-    if board.turn == chess.BLACK:
-        max_value = float('-inf')
-        for move in board.legal_moves:
-            board.push(move)
-            score = minimax(board, depth - 1)
-            board.pop()
-            max_value = max(max_value, score)
-        return max_value
-    else:
-        min_value = float('inf')
-        for move in board.legal_moves:
-            board.push(move)
-            score = minimax(board, depth - 1)
-            board.pop()
-            min_value = min(min_value, score)
-        return min_value
+    best_score = float('-inf')
+    for move in board.legal_moves:
+        board.push(move)
+        score = -negamax(board, depth - 1)
+        board.pop()
+        best_score = max(best_score, score)
+    return best_score
 
-def alphabeta(board, depth, alpha, beta):
+def negamax_alphabeta(board, depth, alpha, beta):
     if depth == 0 or board.is_game_over():
         if board.is_checkmate():
-            if board.turn == chess.WHITE:
-                return 10000
-            else:
-                return -10000
+            return -10000
         return evaluate_board(board)
-    if board.turn == chess.BLACK:
-        max_value = float('-inf')
-        for move in board.legal_moves:
-            board.push(move)
-            score = alphabeta(board, depth - 1, alpha, beta)
-            board.pop()
-            max_value = max(max_value, score)
-            alpha = max(alpha, max_value)
-            if alpha >= beta:
-                break
-        return max_value
-    else:
-        min_value = float('inf')
-        for move in board.legal_moves:
-            board.push(move)
-            score = alphabeta(board, depth - 1, alpha, beta)
-            board.pop()
-            min_value = min(min_value, score)
-            beta = min(beta, min_value)
-            if alpha >= beta:
-                break
-        return min_value
+    max_value = float('-inf')
+    for move in board.legal_moves:
+        board.push(move)
+        score = -negamax_alphabeta(board, depth - 1, -beta, -alpha)
+        board.pop()
+        max_value = max(max_value, score)
+        alpha = max(alpha, max_value)
+        if alpha >= beta:
+            break
+    return max_value

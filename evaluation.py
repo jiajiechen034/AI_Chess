@@ -19,18 +19,6 @@ def evaluate_board(board):
                 score += value
             else:
                 score -= value
-    return score
-
-def evaluate_side_to_move(board):
-    score = 0
-    for square in chess.SQUARES:
-        piece = board.piece_at(square)
-        if piece is not None:
-            value = piece_values[piece.piece_type]
-            if piece.color == chess.BLACK:
-                score += value
-            else:
-                score -= value
     if board.turn == chess.WHITE:
         score = -score
     return score

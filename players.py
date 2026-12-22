@@ -1,7 +1,7 @@
 import random
 
 from evaluation import evaluate_board
-from search import alphabeta, minimax
+from search import negamax, negamax_alphabeta
 
 def random_player(board):
     possible_moves = list(board.legal_moves)
@@ -13,7 +13,7 @@ def greedy_player(board):
     best_score = float('-inf')
     for move in board.legal_moves:
         board.push(move)
-        score = evaluate_board(board)
+        score = -evaluate_board(board)
         board.pop()
         if score > best_score:
             best_move_list = []
@@ -23,13 +23,13 @@ def greedy_player(board):
             best_move_list.append(move)
     return random.choice(best_move_list)
 
-def minimax_player(board):
+def negamax_player(board):
     depth = 3
     possible_move_list = []
     best_score = float('-inf')
     for move in board.legal_moves:
         board.push(move)
-        score = minimax(board, depth - 1)
+        score = -negamax(board, depth - 1)
         board.pop()
         if score > best_score:
             possible_move_list = []
@@ -39,13 +39,13 @@ def minimax_player(board):
             possible_move_list.append(move)
     return random.choice(possible_move_list)
 
-def alphabeta_player(board):
+def negamax_alphabeta_player(board):
     depth = 3
     possible_move_list = []
     best_score = float('-inf')
     for move in board.legal_moves:
         board.push(move)
-        score = alphabeta(board, depth - 1, float('-inf'), float('inf'))
+        score = -negamax_alphabeta(board, depth - 1, float('-inf'), float('inf'))
         board.pop()
         if score > best_score:
             possible_move_list = []

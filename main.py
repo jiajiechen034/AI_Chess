@@ -1,6 +1,6 @@
 import chess
 
-from players import minimax_player
+from players import negamax_alphabeta_player
 
 if __name__ == "__main__":
     board = chess.Board()
@@ -14,7 +14,7 @@ if __name__ == "__main__":
             except ValueError:
                 print("Invalid move. Please try again.")
         else:
-            move = minimax_player(board)
+            move = negamax_alphabeta_player(board)
             board.push(move)
             print(f"Computer plays: {move}")
     print(board)
