@@ -5,7 +5,7 @@ A chess game where you play against computer opponents built with different AI t
 ## The AI opponents
 - Random: picks any legal move
 - Greedy: tries every move and picks the one that scores the most points
-- Minimax: looks a few moves ahead and assumes opponen plays their best move
+- Minimax: looks a few moves ahead and assumes opponent plays their best move
 - Alpha-beta: gives the same answers as minimax, but skips branches using alpha-beta pruning
 
 ## How to run it:
