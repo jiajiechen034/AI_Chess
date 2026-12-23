@@ -2,20 +2,35 @@ import chess
 
 from players import random_player, greedy_player
 
-def play_game(white, black):
+def play_game(white, black, show=False):
     board = chess.Board()
     while not board.is_game_over():
-        print(board)
         if board.turn == chess.WHITE:
-            white_move = white(board)
-            board.push(white_move)
-            print(f'WHITE plays {white_move}')
+            name = 'WHITE'
+            move = white(board)
+            board.push(move)
         else:
-            black_move = black(board)
-            board.push(black_move)
-            print(f'BLACK plays {black_move}')
-    print(board)
+            name = 'BLACK'
+            move = black(board)
+            board.push(move)
+        if show:
+            print(f'{name}: {move}')
+            print(board)
     return board.result()
 
+def run_tournament(white, black , count):
+    white_wins = 0
+    black_wins = 0
+    draws = 0
+    for _ in range(count):
+        result = play_game(white, black)
+        if result == '1-0':
+            white_wins+=1
+        elif result == '0-1':
+            black_wins+=1
+        else:
+            draws+=1
+    print(f'WHITE: {white_wins}\tBLACK: {black_wins}\t DRAW:{draws}')
+
 if __name__ == '__main__':
-    print(play_game(random_player, greedy_player))
+    run_tournament(greedy_player, greedy_player, 20)
