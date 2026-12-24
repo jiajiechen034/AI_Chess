@@ -3,6 +3,14 @@ import random
 from evaluation import evaluate_board
 from search import negamax, negamax_alphabeta
 
+def human_player(board):
+    while True:
+        move = input('Your move: ')
+        try:
+            return board.parse_san(move)
+        except ValueError:
+            print('Invalid move. Please try again.')
+
 def random_player(board):
     possible_moves = list(board.legal_moves)
     computer_move = random.choice(possible_moves)
