@@ -1,1 +1,2 @@
 chess==2.0.0
+pygame-ce==2.5.8
