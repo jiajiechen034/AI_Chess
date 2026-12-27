@@ -9,7 +9,7 @@ def draw_board(screen, board, images):
     for square in chess.SQUARES:
         col = chess.square_file(square)
         row = chess.square_rank(square)
-        color = '#fdfdfd' if (row + col) % 2 == 0 else '#a5a5a5'
+        color = '#a5a5a5' if (row + col) % 2 == 0 else '#fdfdfd'
         x = SIZE * col
         y = SIZE * (7-row)
         pygame.draw.rect(screen, color, (x, y, SIZE, SIZE))
@@ -18,12 +18,18 @@ def draw_board(screen, board, images):
             image = images[piece.symbol()]
             screen.blit(image, (x, y))
 
+def getSquare(x, y):
+    col = x // SIZE
+    row = 7 - (y // SIZE)
+    return chess.square(col, row)
+
 def main():
     pygame.init()
-    screen = pygame.display.set_mode(8 * SIZE, 8 * SIZE)
+    screen = pygame.display.set_mode((8 * SIZE, 8 * SIZE))
     board = chess.Board()
     running = True
     images = {}
+    selected = None
     for symbol in 'PNBRQKpnbrqk':
         piece = chess.Piece.from_symbol(symbol)
         svg = chess.svg.piece(piece, SIZE)
@@ -32,6 +38,12 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                x, y = event.pos 
+                square = getSquare(x, y)
+                if board.color_at(square) == board.turn:
+                    selected = square
+                    print(selected)
         draw_board(screen, board, images)
         pygame.display.flip()
     pygame.quit()
