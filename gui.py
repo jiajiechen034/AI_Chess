@@ -18,7 +18,7 @@ def draw_board(screen, board, images):
             image = images[piece.symbol()]
             screen.blit(image, (x, y))
 
-def getSquare(x, y):
+def get_square(x, y):
     col = x // SIZE
     row = 7 - (y // SIZE)
     return chess.square(col, row)
@@ -40,10 +40,15 @@ def main():
                 running = False
             if event.type == pygame.MOUSEBUTTONDOWN:
                 x, y = event.pos 
-                square = getSquare(x, y)
-                if board.color_at(square) == board.turn:
-                    selected = square
-                    print(selected)
+                square = get_square(x, y)
+                if selected is None:
+                    if board.color_at(square) == board.turn:
+                        selected = square
+                else:
+                    move = chess.Move(selected, square)
+                    if move in board.legal_moves:
+                        board.push(move)
+                    selected = None
         draw_board(screen, board, images)
         pygame.display.flip()
     pygame.quit()
