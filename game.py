@@ -1,6 +1,6 @@
 import chess
 
-from players import random_player, greedy_player
+from players import random_player, greedy_player, negamax_alphabeta_player, negamax_player
 
 def play_game(white, black, show=False):
     board = chess.Board()
@@ -33,4 +33,4 @@ def run_tournament(white, black , count):
     print(f'WHITE: {white_wins}\tBLACK: {black_wins}\t DRAW:{draws}')
 
 if __name__ == '__main__':
-    run_tournament(greedy_player, greedy_player, 20)
+    run_tournament(greedy_player, greedy_player, 10)
