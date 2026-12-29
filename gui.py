@@ -9,8 +9,11 @@ def handle_click(board, selected, square):
             selected = square
     else:
         move = chess.Move(selected, square)
+        promotion_move = chess.Move(selected, square, promotion = chess.QUEEN)
         if move in board.legal_moves:
             board.push(move)
+        elif promotion_move in board.legal_moves:
+            board.push(promotion_move)
         selected = None
     return selected
 
